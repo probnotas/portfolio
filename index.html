@@ -28,18 +28,17 @@
     font-family: var(--name); font-weight: 500; font-size: var(--name-size); letter-spacing: .02em; line-height: 1;
   }
 
-  /* ---------- Passage: one long column under the name ---------- */
+  /* ---------- Passage: one long column, a little wider than the name (which is about 7.25 × its font size) ---------- */
   .passage {
-    width: min(36em, 50vw); margin: 2.6em auto 0;
+    width: max(300px, var(--name-size) * 9.4); margin: 2.6em auto 0;
     font-family: "Nunito", var(--sans); font-size: clamp(16px, 10.7px + .42vw, 20px); line-height: 1.55;
-    color: #000; text-align: justify;
+    color: #000; text-align: justify; -webkit-hyphens: auto; hyphens: auto;
   }
   .passage p + p { margin-top: 1em; }
   .passage p a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; text-decoration-color: #a9a9b4; transition: text-decoration-color .25s; }
   @media (any-hover: hover) { .passage p a:hover { text-decoration-color: currentColor; } }
   .links { font-family: var(--sans); display: flex; flex-wrap: wrap; gap: 12px 28px; padding: 5em 0 16vh; }
-  @media (max-width: 1100px) { .passage { -webkit-hyphens: auto; hyphens: auto; } }
-  @media (max-width: 819px) { .passage { width: auto; margin-inline: 22px; } }   /* same breakpoint as narrow() below */
+  @media (max-width: 719px) { .passage { width: auto; margin-inline: 22px; } }   /* same breakpoint as narrow() below */
 
   /* ---------- Opening: name first, then the passage once the photos have spread out ---------- */
   .name, .passage { transition: opacity 1.1s ease; }
@@ -197,7 +196,7 @@
   /* ---------- Where the photos sit ----------
      The first four are the opening screen, scattered around the name. The rest run down the page beside
      the passage: in the left and right margins on wide screens, in gaps between paragraphs on phones. */
-  const narrow = () => W < 820;
+  const narrow = () => W < 720;
   const tileW = () => narrow() ? W * .27 : clamp(W * .105, 120, 260);
   const stackW = () => narrow() ? W * .62 : Math.min(460, W * .22);
   // Portrait photos (≈3:4) are the baseline; wider ones scale up so they don't look tiny next to them
